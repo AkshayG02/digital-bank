@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center mt-4">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            
+            <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+                <i class="bi bi-arrow-down-circle-fill fs-2 mb-2 d-block text-success"></i>
+                <h4 class="fw-bold mb-0">Deposit Funds</h4>
+                <p class="small text-light mb-0 mt-1">Current Balance: ₹{{ account.balance }}</p>
+            </div>
+            
+            <div class="card-body p-4 p-md-5 bg-white">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    <div class="form-group mb-4">
+                        <label class="fw-bold text-muted small text-uppercase mb-2">Amount to Deposit (₹)</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0 text-success fw-bold">₹</span>
+                            <input type="number" name="amount" step="0.01" min="1" class="form-control border-start-0" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-4 gap-2">
+                        <button type="submit" class="btn btn-success btn-lg rounded-pill fw-bold shadow-sm">
+                            Confirm Deposit <i class="bi bi-check-circle ms-2"></i>
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg rounded-pill fw-bold text-muted">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

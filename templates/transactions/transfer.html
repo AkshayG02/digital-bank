@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center mt-4">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            
+            <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+                <i class="bi bi-send-fill fs-2 mb-2 d-block text-info"></i>
+                <h4 class="fw-bold mb-0">Send Money</h4>
+                <p class="small text-light mb-0 mt-1 opacity-75">Available Balance: ₹{{ account.balance }}</p>
+            </div>
+            
+            <div class="card-body p-4 p-md-5 bg-white">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    <div class="form-group mb-4">
+                        <label class="fw-bold text-muted small text-uppercase mb-2">Recipient Account Number</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0 text-primary fw-bold"><i class="bi bi-person-badge"></i></span>
+                            <input type="text" name="account_number" class="form-control border-start-0" placeholder="e.g. 1234567890" maxlength="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="fw-bold text-muted small text-uppercase mb-2">Amount to Send (₹)</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0 text-primary fw-bold">₹</span>
+                            <input type="number" name="amount" step="0.01" min="1" class="form-control border-start-0" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-4 gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm" style="background: #1e3c72; border: none;">
+                            Send Securely <i class="bi bi-arrow-right-circle ms-2"></i>
+                        </button>
+                        <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg rounded-pill fw-bold text-muted">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

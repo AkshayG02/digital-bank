@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 bg-white">
+            
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        {% if request.user.profile.profile_picture %}
+                            <img src="{{ request.user.profile.profile_picture.url }}" alt="Profile Picture" class="rounded-circle me-3 object-fit-cover shadow-sm" style="width: 60px; height: 60px;">
+                        {% else %}
+                            <div class="bg-light rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 60px; height: 60px;">
+                                <i class="bi bi-person-fill fs-2 text-secondary"></i>
+                            </div>
+                        {% endif %}
+                        
+                        <div>
+                            <h4 class="fw-bold mb-0" style="color: #203a43;">{{ request.user.username|title }}</h4>
+                            <p class="text-muted small mb-0">{{ request.user.email }}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        {% if request.user.profile.kyc_verified %}
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25"><i class="bi bi-shield-check me-1"></i>KYC Verified</span>
+                        {% else %}
+                            <span class="badge bg-warning bg-opacity-10 text-dark border border-warning border-opacity-50"><i class="bi bi-shield-exclamation me-1"></i>KYC Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <hr>
+            </div>
+
+            <div class="card-body p-4 pt-2">
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Phone Number</label>
+                        {{ form.phone_number }}
+                        {% if form.phone_number.errors %}
+                            <div class="text-danger small mt-1 fw-medium">
+                                {{ form.phone_number.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Home Address</label>
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                            <div class="text-danger small mt-1 fw-medium">
+                                {{ form.address.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Profile Picture</label>
+                        {{ form.profile_picture }}
+                        <div class="form-text small">Upload a square image (JPG or PNG) for best results.</div>
+                        {% if form.profile_picture.errors %}
+                            <div class="text-danger small mt-1 fw-medium">
+                                {{ form.profile_picture.errors|striptags }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'dashboard' %}" class="btn btn-light px-4 rounded-pill fw-medium">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 rounded-pill fw-bold" style="background: #203a43; border: none;">
+                            Save Changes <i class="bi bi-check-lg ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

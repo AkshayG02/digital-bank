@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Responsive Form Inputs */
+    .bank-form input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        background-color: #f8f9fa;
+        font-size: 1rem; /* Better for mobile tap targets */
+        transition: all 0.3s ease;
+    }
+    .bank-form input:focus {
+        border-color: #203a43;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 0.25rem rgba(32, 58, 67, 0.15);
+        outline: none;
+    }
+    .bank-form label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .bank-form ul.errorlist {
+        color: #dc3545;
+        list-style-type: none;
+        padding: 0;
+        font-size: 0.85rem;
+        margin-top: -1rem;
+        margin-bottom: 1rem;
+    }
+    .bank-form .helptext {
+        display: block;
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-top: -1rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    /* Mobile font adjustments */
+    @media (max-width: 576px) {
+        .card-header h4 {
+            font-size: 1.25rem;
+        }
+        .bank-form input {
+            padding: 0.85rem; /* Larger touch area for fingers */
+        }
+        .btn-lg {
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+        }
+    }
+</style>
+
+<div class="row justify-content-center align-items-center w-100 mx-auto">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5 px-0 px-sm-3">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+            
+            <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+                <i class="bi bi-shield-lock-fill fs-2 mb-2 d-block text-warning"></i>
+                <h4 class="fw-bold mb-0 px-2">Secure Registration</h4>
+                <p class="small text-light mb-0 mt-1 px-2">Open your digital account in seconds</p>
+            </div>
+            
+            <div class="card-body p-4 p-md-5 bg-white bank-form">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="form-group w-100">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.help_text %}
+                                <span class="helptext">{{ field.help_text }}</span>
+                            {% endif %}
+                            {% if field.errors %}
+                                {{ field.errors }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm" style="background: #203a43; border: none;">
+                            Create My Account <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card-footer text-center bg-light py-4 border-0">
+                <p class="mb-0 text-muted small d-flex align-items-center justify-content-center">
+                    <i class="bi bi-lock-fill text-success me-2 fs-5"></i> 
+                    <span>256-bit Encrypted Connection</span>
+                </p>
+                <hr class="my-3 mx-4 text-muted opacity-25">
+                <span class="fw-medium text-secondary small d-block">
+                    Already have an account? <a href="{% url 'login' %}" class="text-decoration-none fw-bold" style="color: #2c5364;">Login here</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

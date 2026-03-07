@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Custom CSS for the Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        border-radius: 1.5rem;
+        padding: 4rem 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-top: 1rem;
+    }
+    
+    .hero-section h1 {
+        font-weight: 800;
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+    }
+    
+    .feature-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        height: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+    
+    .feature-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: rgba(32, 58, 67, 0.1);
+        color: #203a43;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Mobile Typography Adjustments */
+    @media (max-width: 576px) {
+        .hero-section {
+            padding: 3rem 1.5rem;
+        }
+        .hero-section h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+        <div class="hero-section position-relative overflow-hidden">
+            <i class="bi bi-globe position-absolute opacity-10" style="font-size: 15rem; top: -50px; right: -50px;"></i>
+            
+            <div class="position-relative z-index-1">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-bold tracking-wide">
+                    Next-Gen Banking
+                </span>
+                <h1 class="mb-3">The Future of Digital Finance.</h1>
+                <p class="lead opacity-75 mb-5 mx-auto" style="max-width: 600px;">
+                    Experience seamless, zero-fee banking with military-grade encryption. Open your account in seconds and take control of your wealth.
+                </p>
+                
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    {% if request.user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg rounded-pill fw-bold px-5 text-dark">
+                            Go to Dashboard <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-light btn-lg rounded-pill fw-bold px-5 text-dark">
+                            Open Account <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-5">
+                            Secure Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center mt-5 mb-4">
+    <div class="col-12 col-lg-10 text-center mb-4">
+        <h3 class="fw-bold" style="color: #203a43;">Why Choose Apex Bank?</h3>
+        <p class="text-muted">Built for speed, designed for security.</p>
+    </div>
+    
+    <div class="col-12 col-lg-10">
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="bi bi-shield-check fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Bank-Grade Security</h5>
+                    <p class="text-muted small mb-0">Your funds are protected with 256-bit AES encryption and secure atomic database transactions.</p>
+                </div>
+            </div>
+            
+            <div class="col-12 col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="bi bi-lightning-charge fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Instant Transfers</h5>
+                    <p class="text-muted small mb-0">Send and receive money instantly with zero downtime or hidden processing fees.</p>
+                </div>
+            </div>
+            
+            <div class="col-12 col-md-4">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="bi bi-phone fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Mobile First</h5>
+                    <p class="text-muted small mb-0">Manage your entire financial life from a beautifully designed, responsive mobile dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
