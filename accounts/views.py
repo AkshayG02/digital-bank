@@ -84,7 +84,8 @@ def profile_view(request):
     return render(request, 'accounts/profile.html', {'form': form})    
     
 
-        
+def admin_dashboard(request):
+    return render(request, 'admin_dashboard.html')
         
         
         
